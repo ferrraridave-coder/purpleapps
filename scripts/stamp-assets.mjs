@@ -6,14 +6,14 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-export const STAMPED = ['styles.css', 'main.js', 'winter.css'];
+export const STAMPED = ['styles.css', 'main.js'];
 
 export function assetHash(file) {
   return createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10);
 }
 
 // Matches href="styles.css", href="/styles.css?v=anything", src="main.js" etc.
-export const REF = /\b(href|src)="(\/?)(styles\.css|main\.js|winter\.css)(?:\?v=[^"]*)?"/g;
+export const REF = /\b(href|src)="(\/?)(styles\.css|main\.js)(?:\?v=[^"]*)?"/g;
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const hashes = Object.fromEntries(STAMPED.map(f => [f, assetHash(f)]));

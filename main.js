@@ -6,12 +6,6 @@
 const BACKDROP = 'snow';
 if (BACKDROP === 'stars') document.documentElement.classList.add('backdrop-stars');
 
-/* Temporary winter ice decoration (winter.css). 'b' = Frosted glass (the
-   look Dave picked). To switch it off in January set this to 'off', then
-   later delete winter.css, its <link> on every page, and these lines. */
-const WINTER = 'b';
-if (WINTER === 'b') document.documentElement.classList.add('winter-b');
-
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

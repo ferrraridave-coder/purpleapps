@@ -66,7 +66,7 @@ for (const file of htmlFiles) {
 const hashes = Object.fromEntries(STAMPED.map(f => [f, assetHash(join(root, f))]));
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
-  for (const m of html.matchAll(/\b(?:href|src)="\/?(styles\.css|main\.js|winter\.css)(\?v=[^"]*)?"/g)) {
+  for (const m of html.matchAll(/\b(?:href|src)="\/?(styles\.css|main\.js)(\?v=[^"]*)?"/g)) {
     if (m[2] !== `?v=${hashes[m[1]]}`) {
       problems.push(`${file.replace(root + '/', '')}: ${m[1]} reference "${m[0]}" is not stamped with ?v=${hashes[m[1]]} (run node scripts/stamp-assets.mjs)`);
     }
