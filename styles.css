@@ -949,6 +949,8 @@ main,
 
 .phone-frame.tilt-left  { transform: rotate(-5deg); }
 .phone-frame.tilt-right { transform: rotate(5deg); }
+.phone-frame.tilt-left:hover  { transform: rotate(-5deg) translateY(-4px); }
+.phone-frame.tilt-right:hover { transform: rotate(5deg)  translateY(-4px); }
 
 .hero-showcase:hover .phone-frame.tilt-left  { transform: rotate(-3deg) translateY(-6px); }
 .hero-showcase:hover .phone-frame.tilt-right { transform: rotate(3deg)  translateY(-6px); }
@@ -1014,6 +1016,7 @@ main,
 }
 .mac-frame img { width: 100%; display: block; }
 .mac-frame:hover {
+    transform: translateY(-4px);
     box-shadow:
         var(--shadow-float),
         0 0 40px rgba(167, 139, 250, 0.32),
@@ -1060,7 +1063,7 @@ main,
 .mac-showcase-media { display: grid; place-items: center; }
 .mac-showcase-media .mac-frame { width: 100%; transform: rotate(1.4deg); }
 .mac-showcase-reverse .mac-showcase-media .mac-frame { transform: rotate(-1.4deg); }
-.mac-showcase-media .mac-frame:hover { transform: rotate(0deg); }
+.mac-showcase-media .mac-frame:hover { transform: rotate(0deg) translateY(-4px); }
 
 /* --------------------------------------------------------------------------
    9. App grid — asymmetrical bento of flat violet panels
@@ -1347,6 +1350,9 @@ main,
     top: 148px;
     transform: rotate(5deg);
 }
+.product-media.product-media-trio .phone-frame:nth-child(1):hover { transform: rotate(-5deg) translateY(-4px); }
+.product-media.product-media-trio .phone-frame:nth-child(2):hover { transform: rotate(0deg)  translateY(-4px); }
+.product-media.product-media-trio .phone-frame:nth-child(3):hover { transform: rotate(5deg)  translateY(-4px); }
 
 .quick-facts {
     display: grid;
@@ -1441,6 +1447,14 @@ main,
 }
 
 .voxium-showcase-reverse .voxium-showcase-media .phone-frame { transform: rotate(-3deg); }
+.paper-showcase-media .phone-frame:hover,
+.velocity-trip-media .phone-frame:hover,
+.voxium-showcase-media .phone-frame:hover {
+    transform: rotate(3deg) translateY(-4px);
+}
+.voxium-showcase-reverse .voxium-showcase-media .phone-frame:hover {
+    transform: rotate(-3deg) translateY(-4px);
+}
 
 .feature-list ul { margin: 0; padding-left: 22px; }
 .feature-list li { margin: 10px 0; color: var(--muted); }
@@ -2689,6 +2703,17 @@ p.beta-notice strong {
     .showcase-media .phone-frame:hover { transform: none; }
     .showcase-media .phone-frame.tilt-left:hover  { transform: rotate(-5deg); }
     .showcase-media .phone-frame.tilt-right:hover { transform: rotate(5deg); }
+    .phone-frame.tilt-left:hover  { transform: rotate(-5deg); }
+    .phone-frame.tilt-right:hover { transform: rotate(5deg); }
+    .paper-showcase-media .phone-frame:hover,
+    .velocity-trip-media .phone-frame:hover,
+    .voxium-showcase-media .phone-frame:hover { transform: rotate(3deg); }
+    .voxium-showcase-reverse .voxium-showcase-media .phone-frame:hover { transform: rotate(-3deg); }
+    .product-media.product-media-trio .phone-frame:nth-child(1):hover { transform: rotate(-5deg); }
+    .product-media.product-media-trio .phone-frame:nth-child(2):hover { transform: rotate(0deg); }
+    .product-media.product-media-trio .phone-frame:nth-child(3):hover { transform: rotate(5deg); }
+    .mac-frame:hover { transform: none; }
+    .mac-showcase-media .mac-frame:hover { transform: rotate(0deg); }
 }
 
 /* ==========================================================================
