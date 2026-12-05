@@ -2779,3 +2779,77 @@ p.beta-notice strong {
 /* The syringe fill and chart bars keep their violet, with a softer halo. */
 .recon-syr-fill { box-shadow: none; }
 .reta-calc .syr-fill { box-shadow: none; }
+
+/* --------------------------------------------------------------------------
+   Seasonal icicles (winter). main.js hangs a <span class="ice"> off the
+   bottom edge of the header bar and every card, and fills it with sprites
+   cut from a photograph of real icicles (assets/winter/). Decoration only.
+   Switch off with the ICICLES constant in main.js.
+   -------------------------------------------------------------------------- */
+.ice {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+.ice i,
+.ice b {
+    position: absolute;
+    display: block;
+    background-image: url("assets/winter/icicles-clear.webp");
+    background-repeat: no-repeat;
+}
+.ice b { background-repeat: repeat-x; }
+/* The header bar is not positioned by default; its ice needs an anchor. */
+html.icicles .navbar-inner { position: relative; }
+/* Cards that clip their contents would clip their own icicles too. */
+html.icicles .app-card { overflow: visible; }
+/* An open mobile menu drops down exactly where the header's ice hangs. */
+html.icicles .navbar-inner:has(.navbar-links.open) > .ice { visibility: hidden; }
+
+/* Hoar frost creeping in from the edge of every card: two photographed,
+   seamless tiles (one for the top edge, one for the left), drawn once as
+   they are and once turned half round for the bottom and right. It sits
+   above the card's own surface and below its text, and overhangs the edge
+   by a couple of pixels the way rime does. */
+html.icicles :is(.app-card, .callout, .feature-list, .pricing-card) { isolation: isolate; }
+html.icicles :is(.app-card, .callout, .feature-list, .pricing-card)::before,
+html.icicles :is(.app-card, .callout, .feature-list, .pricing-card)::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: calc(var(--radius) + 2px);
+    pointer-events: none;
+    /* --frost-x / --frost-y: where along the tiles this card starts, set per
+       card by main.js so neighbouring cards never wear the same frost. */
+    background:
+        url("assets/winter/frost-h.webp") var(--frost-x, 0) 0 / 551px 29px repeat-x,
+        url("assets/winter/frost-v.webp") 0 var(--frost-y, 0) / 29px 551px repeat-y;
+}
+html.icicles :is(.app-card, .callout, .feature-list, .pricing-card)::after { transform: rotate(180deg); }
+/* Icicles need somewhere to hang: open up the gap where one card sits
+   directly beneath another. */
+html.icicles :is(.callout, .feature-list, .pricing-card) + :is(.callout, .feature-list, .pricing-card) { margin-top: 76px; }
+html.icicles .apps-grid { row-gap: 76px; }
+@media (max-width: 720px) {
+    html.icicles :is(.callout, .feature-list, .pricing-card) + :is(.callout, .feature-list, .pricing-card) { margin-top: 58px; }
+    html.icicles .apps-grid { row-gap: 58px; }
+}
+/* The header bar gets a finer dusting of the same frost. */
+html.icicles .navbar-inner::before,
+html.icicles .navbar-inner::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        url("assets/winter/frost-h.webp") -120px 0 / 304px 16px repeat-x,
+        url("assets/winter/frost-v.webp") 0 -200px / 16px 304px repeat-y;
+}
+html.icicles .navbar-inner::after { transform: rotate(180deg); }
