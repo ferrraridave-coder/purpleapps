@@ -1,5 +1,11 @@
 /* Purple Apps - Scroll Reveal & Mobile Nav (Gilded Ember) */
 
+/* Seasonal backdrop. 'snow' = falling snow (winter). To go back to the
+   twinkling stars, change this one word to 'stars', then run
+   `node scripts/stamp-assets.mjs && node scripts/check-site.mjs`. */
+const BACKDROP = 'snow';
+if (BACKDROP === 'stars') document.documentElement.classList.add('backdrop-stars');
+
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -83,8 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '.app-card',
         '.callout',
         '.feature-list',
-        '.pricing-card',
-        '.quick-facts'
+        '.pricing-card'
     ];
 
     const glowTargets = document.querySelectorAll(GLOW_SELECTORS.join(','));

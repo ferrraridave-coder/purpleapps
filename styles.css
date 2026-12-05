@@ -113,15 +113,21 @@ body::before {
     pointer-events: none;
 }
 
-/* Starfield: a faint, low-key backdrop of tiny stars. Pure CSS, no
-   script, no canvas. Layer 1 (html::before) is a static dim set;
-   layers 2 and 3 (.ember-field::before / ::after) twinkle by fading opacity only
-   (compositor-friendly, no repaint), on different cycle lengths so the
-   whole field never pulses in step; the eight <span>s are a few larger
-   stars that twinkle on their own timings. The markup is the old
-   .ember-field element, so no page HTML changed. Under
-   prefers-reduced-motion nothing animates: the stars stay put at a
-   steady brightness. */
+/* SNOW (active for the season). Soft white flakes drifting down the page, pure
+   CSS, no script and no canvas. Everything animates with transform/translate
+   only (compositor-only, no layout or paint work), on fixed layers behind the
+   content, and the flake count is low so text stays readable.
+   - Three layers of tiny soft flakes: html::before (far: smallest, dimmest,
+     slowest), .ember-field::before (mid) and .ember-field::after (near:
+     largest, brightest, fastest). Each layer is one 1px element carrying all
+     its flakes as box-shadows; every flake is listed twice, once 100vh higher,
+     so a straight 100vh fall loops with no seam.
+   - Eight single larger flakes (the .ember-field spans) each fall and sway on
+     their own timings.
+   - Sideways sway uses the separate `translate` property so it can run beside
+     the fall (`transform`) without the two animations fighting.
+   Switching back to the starfield: see the BACKDROP constant in main.js (and
+   NOTES.md). The star rules are kept in the block below this one. */
 .ember-field {
     position: fixed;
     inset: 0;
@@ -129,16 +135,218 @@ body::before {
     pointer-events: none;
     overflow: hidden;
 }
-.ember-field::before,
-.ember-field::after,
-.ember-field > span {
+html:not(.backdrop-stars)::before,
+html:not(.backdrop-stars) .ember-field::before,
+html:not(.backdrop-stars) .ember-field::after,
+html:not(.backdrop-stars) .ember-field > span {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    will-change: transform;
+}
+html:not(.backdrop-stars)::before {
+    position: fixed;
+    top: 0; left: 0;
+    width: 3px; height: 3px;
+    z-index: -1;
+    box-shadow:
+        47.0vw 72.8vh rgba(255, 255, 255, 0.53),
+        47.0vw -27.2vh rgba(255, 255, 255, 0.53),
+        88.7vw 41.0vh rgba(255, 255, 255, 0.63),
+        88.7vw -59.0vh rgba(255, 255, 255, 0.63),
+        26.5vw 24.5vh rgba(255, 255, 255, 0.65),
+        26.5vw -75.5vh rgba(255, 255, 255, 0.65),
+        49.8vw 41.6vh rgba(255, 255, 255, 0.63),
+        49.8vw -58.4vh rgba(255, 255, 255, 0.63),
+        96.3vw 31.0vh rgba(255, 255, 255, 0.63),
+        96.3vw -69.0vh rgba(255, 255, 255, 0.63),
+        51.9vw 73.1vh rgba(255, 255, 255, 0.70),
+        51.9vw -26.9vh rgba(255, 255, 255, 0.70),
+        20.6vw 75.3vh rgba(255, 255, 255, 0.57),
+        20.6vw -24.7vh rgba(255, 255, 255, 0.57),
+        70.9vw 87.2vh rgba(255, 255, 255, 0.49),
+        70.9vw -12.8vh rgba(255, 255, 255, 0.49),
+        21.3vw 41.2vh rgba(255, 255, 255, 0.46),
+        21.3vw -58.8vh rgba(255, 255, 255, 0.46),
+        34.9vw 41.7vh rgba(255, 255, 255, 0.48),
+        34.9vw -58.3vh rgba(255, 255, 255, 0.48),
+        74.4vw 76.3vh rgba(255, 255, 255, 0.55),
+        74.4vw -23.7vh rgba(255, 255, 255, 0.55),
+        34.5vw 20.1vh rgba(255, 255, 255, 0.56),
+        34.5vw -79.9vh rgba(255, 255, 255, 0.56),
+        31.6vw 21.4vh rgba(255, 255, 255, 0.67),
+        31.6vw -78.6vh rgba(255, 255, 255, 0.67),
+        22.9vw 4.0vh rgba(255, 255, 255, 0.51),
+        22.9vw -96.0vh rgba(255, 255, 255, 0.51),
+        1.9vw 86.5vh rgba(255, 255, 255, 0.66),
+        1.9vw -13.5vh rgba(255, 255, 255, 0.66),
+        31.9vw 96.0vh rgba(255, 255, 255, 0.65),
+        31.9vw -4.0vh rgba(255, 255, 255, 0.65),
+        42.1vw 11.2vh rgba(255, 255, 255, 0.66),
+        42.1vw -88.8vh rgba(255, 255, 255, 0.66),
+        60.7vw 23.1vh rgba(255, 255, 255, 0.70),
+        60.7vw -76.9vh rgba(255, 255, 255, 0.70),
+        36.6vw 20.3vh rgba(255, 255, 255, 0.57),
+        36.6vw -79.7vh rgba(255, 255, 255, 0.57),
+        83.7vw 14.1vh rgba(255, 255, 255, 0.55),
+        83.7vw -85.9vh rgba(255, 255, 255, 0.55),
+        33.7vw 94.0vh rgba(255, 255, 255, 0.70),
+        33.7vw -6.0vh rgba(255, 255, 255, 0.70),
+        46.5vw 17.0vh rgba(255, 255, 255, 0.62),
+        46.5vw -83.0vh rgba(255, 255, 255, 0.62),
+        86.1vw 33.2vh rgba(255, 255, 255, 0.50),
+        86.1vw -66.8vh rgba(255, 255, 255, 0.50),
+        68.7vw 9.8vh rgba(255, 255, 255, 0.66),
+        68.7vw -90.2vh rgba(255, 255, 255, 0.66),
+        0.4vw 15.1vh rgba(255, 255, 255, 0.63),
+        0.4vw -84.9vh rgba(255, 255, 255, 0.63),
+        35.0vw 8.1vh rgba(255, 255, 255, 0.65),
+        35.0vw -91.9vh rgba(255, 255, 255, 0.65);
+    animation: snowFall 75s linear infinite, snowSwayA 13s ease-in-out infinite;
+}
+html:not(.backdrop-stars) .ember-field::before {
+    top: 0; left: 0;
+    width: 4px; height: 4px;
+    box-shadow:
+        23.9vw 46.1vh rgba(255, 255, 255, 0.63),
+        23.9vw -53.9vh rgba(255, 255, 255, 0.63),
+        52.4vw 43.6vh rgba(255, 255, 255, 0.84),
+        52.4vw -56.4vh rgba(255, 255, 255, 0.84),
+        20.1vw 7.1vh rgba(255, 255, 255, 0.64),
+        20.1vw -92.9vh rgba(255, 255, 255, 0.64),
+        13.6vw 66.2vh rgba(255, 255, 255, 0.63),
+        13.6vw -33.8vh rgba(255, 255, 255, 0.63),
+        10.1vw 21.9vh rgba(255, 255, 255, 0.61),
+        10.1vw -78.1vh rgba(255, 255, 255, 0.61),
+        38.9vw 51.5vh rgba(255, 255, 255, 0.62),
+        38.9vw -48.5vh rgba(255, 255, 255, 0.62),
+        35.5vw 70.3vh rgba(255, 255, 255, 0.79),
+        35.5vw -29.7vh rgba(255, 255, 255, 0.79),
+        57.9vw 93.2vh rgba(255, 255, 255, 0.71),
+        57.9vw -6.8vh rgba(255, 255, 255, 0.71),
+        93.6vw 72.0vh rgba(255, 255, 255, 0.74),
+        93.6vw -28.0vh rgba(255, 255, 255, 0.74),
+        11.9vw 5.6vh rgba(255, 255, 255, 0.59),
+        11.9vw -94.4vh rgba(255, 255, 255, 0.59),
+        83.0vw 90.7vh rgba(255, 255, 255, 0.73),
+        83.0vw -9.3vh rgba(255, 255, 255, 0.73),
+        8.8vw 50.4vh rgba(255, 255, 255, 0.62),
+        8.8vw -49.6vh rgba(255, 255, 255, 0.62),
+        58.4vw 73.2vh rgba(255, 255, 255, 0.60),
+        58.4vw -26.8vh rgba(255, 255, 255, 0.60),
+        12.5vw 10.4vh rgba(255, 255, 255, 0.83),
+        12.5vw -89.6vh rgba(255, 255, 255, 0.83),
+        56.2vw 99.5vh rgba(255, 255, 255, 0.74),
+        56.2vw -0.5vh rgba(255, 255, 255, 0.74),
+        59.5vw 56.0vh rgba(255, 255, 255, 0.71),
+        59.5vw -44.0vh rgba(255, 255, 255, 0.71),
+        31.5vw 12.3vh rgba(255, 255, 255, 0.56),
+        31.5vw -87.7vh rgba(255, 255, 255, 0.56),
+        6.1vw 63.5vh rgba(255, 255, 255, 0.74),
+        6.1vw -36.5vh rgba(255, 255, 255, 0.74);
+    filter: blur(0.7px);
+    animation: snowFall 50s linear infinite, snowSwayB 17s ease-in-out infinite;
+    animation-delay: -21s, -5s;
+}
+html:not(.backdrop-stars) .ember-field::after {
+    top: 0; left: 0;
+    width: 6px; height: 6px;
+    box-shadow:
+        62.0vw 21.0vh rgba(255, 255, 255, 0.72),
+        62.0vw -79.0vh rgba(255, 255, 255, 0.72),
+        19.0vw 18.6vh rgba(255, 255, 255, 0.76),
+        19.0vw -81.4vh rgba(255, 255, 255, 0.76),
+        73.3vw 63.4vh rgba(255, 255, 255, 0.90),
+        73.3vw -36.6vh rgba(255, 255, 255, 0.90),
+        80.6vw 21.7vh rgba(255, 255, 255, 0.86),
+        80.6vw -78.3vh rgba(255, 255, 255, 0.86),
+        44.9vw 41.8vh rgba(255, 255, 255, 0.90),
+        44.9vw -58.2vh rgba(255, 255, 255, 0.90),
+        88.2vw 16.0vh rgba(255, 255, 255, 0.79),
+        88.2vw -84.0vh rgba(255, 255, 255, 0.79),
+        75.3vw 35.7vh rgba(255, 255, 255, 0.89),
+        75.3vw -64.3vh rgba(255, 255, 255, 0.89),
+        11.9vw 67.5vh rgba(255, 255, 255, 0.90),
+        11.9vw -32.5vh rgba(255, 255, 255, 0.90),
+        75.2vw 41.9vh rgba(255, 255, 255, 0.90),
+        75.2vw -58.1vh rgba(255, 255, 255, 0.90),
+        21.4vw 46.5vh rgba(255, 255, 255, 0.82),
+        21.4vw -53.5vh rgba(255, 255, 255, 0.82);
+    filter: blur(1.3px);
+    animation: snowFall 34s linear infinite, snowSwayA 11s ease-in-out infinite;
+    animation-delay: -13s, -3s;
+}
+/* the single larger flakes: soft, 5-9px, each its own speed and sway */
+html:not(.backdrop-stars) .ember-field > span {
+    top: 0;
+    width: 4px;
+    height: 4px;
+    background: #ffffff;
+    opacity: 0.55;
+    filter: blur(1px);
+    animation: snowFlake 30s linear infinite, snowSwayB 9s ease-in-out infinite;
+}
+html:not(.backdrop-stars) .ember-field span:nth-child(1) { left: 8%;  width: 6px; height: 6px; opacity: 0.65; animation-duration: 34s, 8s;  animation-delay: -4s,  -1s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(2) { left: 21%; width: 9px; height: 9px; opacity: 0.70; animation-duration: 26s, 10s; animation-delay: -17s, -4s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(3) { left: 36%; width: 7px; height: 7px; opacity: 0.65; animation-duration: 38s, 12s; animation-delay: -29s, -7s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(4) { left: 52%; width: 7px; height: 7px; opacity: 0.70; animation-duration: 29s, 9s;  animation-delay: -9s,  -2s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(5) { left: 66%; width: 9px; height: 9px; opacity: 0.70; animation-duration: 24s, 11s; animation-delay: -21s, -6s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(6) { left: 79%; width: 6px; height: 6px; opacity: 0.65; animation-duration: 36s, 8s;  animation-delay: -14s, -3s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(7) { left: 90%; width: 7px; height: 7px; opacity: 0.70; animation-duration: 31s, 10s; animation-delay: -26s, -5s; }
+html:not(.backdrop-stars) .ember-field span:nth-child(8) { left: 44%; width: 6px; height: 6px; opacity: 0.60; animation-duration: 42s, 13s; animation-delay: -35s, -8s; }
+
+/* straight fall, seamless for the layers (100vh = one full pattern height) */
+@keyframes snowFall {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(0, 100vh, 0); }
+}
+/* single flakes start just above the top and leave just below the bottom */
+@keyframes snowFlake {
+    from { transform: translate3d(0, -8vh, 0); }
+    to   { transform: translate3d(0, 108vh, 0); }
+}
+@keyframes snowSwayA {
+    0%, 100% { translate: -14px 0; }
+    50%      { translate: 18px 0; }
+}
+@keyframes snowSwayB {
+    0%, 100% { translate: 16px 0; }
+    50%      { translate: -20px 0; }
+}
+/* Light on phones: fewer layers and flakes. */
+@media (max-width: 720px) {
+    html:not(.backdrop-stars) .ember-field::after { display: none; }
+    html:not(.backdrop-stars) .ember-field span:nth-child(n+5) { display: none; }
+}
+
+/* STARS (switched off for the season; opt in with class backdrop-stars on <html>,
+   see the BACKDROP constant in main.js). A faint, low-key backdrop of tiny stars. Pure CSS, no
+   script, no canvas. Layer 1 (html::before) is a static dim set;
+   layers 2 and 3 (html.backdrop-stars .ember-field::before / ::after) twinkle by fading opacity only
+   (compositor-friendly, no repaint), on different cycle lengths so the
+   whole field never pulses in step; the eight <span>s are a few larger
+   stars that twinkle on their own timings. The markup is the old
+   html.backdrop-stars .ember-field element, so no page HTML changed. Under
+   prefers-reduced-motion nothing animates: the stars stay put at a
+   steady brightness. */
+html.backdrop-stars .ember-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+}
+html.backdrop-stars .ember-field::before,
+html.backdrop-stars .ember-field::after,
+html.backdrop-stars .ember-field > span {
     content: "";
     position: absolute;
     border-radius: 50%;
     pointer-events: none;
 }
 /* Layer 1: static dim stars (1px), painted once, never animated. */
-html::before {
+html.backdrop-stars::before {
     content: "";
     position: fixed;
     top: 0; left: 0;
@@ -227,7 +435,7 @@ html::before {
         21.4vw 41.4vh rgba(232, 224, 255, 0.44),
         49.4vw 31.5vh rgba(232, 224, 255, 0.50);
 }
-.ember-field::before {
+html.backdrop-stars .ember-field::before {
     top: 0; left: 0; width: 1px; height: 1px;
     box-shadow:
         97.2vw 39.6vh rgba(232, 224, 255, 0.71),
@@ -267,7 +475,7 @@ html::before {
     animation: starTwinkleA 7s ease-in-out infinite;
     will-change: opacity;
 }
-.ember-field::after {
+html.backdrop-stars .ember-field::after {
     top: 0; left: 0; width: 1px; height: 1px;
     box-shadow:
         16.1vw 43.2vh rgba(232, 224, 255, 0.76),
@@ -301,7 +509,7 @@ html::before {
     will-change: opacity;
 }
 /* the larger accent stars */
-.ember-field > span {
+html.backdrop-stars .ember-field > span {
     width: 2px;
     height: 2px;
     background: #e8e0ff;
@@ -309,14 +517,14 @@ html::before {
     opacity: 0.7;
     animation: starPulse 6s ease-in-out infinite;
 }
-.ember-field span:nth-child(1) { left: 9%;  top: 14%; animation-delay: -1s;   }
-.ember-field span:nth-child(2) { left: 27%; top: 62%; animation-delay: -3.5s; width: 3px; height: 3px; }
-.ember-field span:nth-child(3) { left: 44%; top: 28%; animation-delay: -5s;   }
-.ember-field span:nth-child(4) { left: 61%; top: 81%; animation-delay: -2s;   animation-duration: 8s; }
-.ember-field span:nth-child(5) { left: 76%; top: 18%; animation-delay: -4s;   width: 3px; height: 3px; animation-duration: 9s; }
-.ember-field span:nth-child(6) { left: 91%; top: 54%; animation-delay: -0.5s; }
-.ember-field span:nth-child(7) { left: 36%; top: 91%; animation-delay: -6s;   animation-duration: 7s; }
-.ember-field span:nth-child(8) { left: 84%; top: 76%; animation-delay: -2.5s; animation-duration: 10s; }
+html.backdrop-stars .ember-field span:nth-child(1) { left: 9%;  top: 14%; animation-delay: -1s;   }
+html.backdrop-stars .ember-field span:nth-child(2) { left: 27%; top: 62%; animation-delay: -3.5s; width: 3px; height: 3px; }
+html.backdrop-stars .ember-field span:nth-child(3) { left: 44%; top: 28%; animation-delay: -5s;   }
+html.backdrop-stars .ember-field span:nth-child(4) { left: 61%; top: 81%; animation-delay: -2s;   animation-duration: 8s; }
+html.backdrop-stars .ember-field span:nth-child(5) { left: 76%; top: 18%; animation-delay: -4s;   width: 3px; height: 3px; animation-duration: 9s; }
+html.backdrop-stars .ember-field span:nth-child(6) { left: 91%; top: 54%; animation-delay: -0.5s; }
+html.backdrop-stars .ember-field span:nth-child(7) { left: 36%; top: 91%; animation-delay: -6s;   animation-duration: 7s; }
+html.backdrop-stars .ember-field span:nth-child(8) { left: 84%; top: 76%; animation-delay: -2.5s; animation-duration: 10s; }
 
 @keyframes starTwinkleA {
     0%, 100% { opacity: 0.30; }
@@ -908,8 +1116,7 @@ main,
    layered over each panel's resting shadow from the shared rule. */
 .callout:hover,
 .feature-list:hover,
-.pricing-card:hover,
-.quick-facts div:hover {
+.pricing-card:hover {
     transform: translateY(-4px);
     box-shadow:
         var(--shadow-float),
@@ -918,14 +1125,43 @@ main,
         var(--highlight);
 }
 
+/* Feature chips (.quick-facts tiles: "Free on-device voice", "No
+   subscription" and friends): the glow comes ONLY from the pointer or the
+   keyboard, never from scroll position. Same glow stack as the panels
+   above. The :hover rule sits in a hover-capable-pointer media query so
+   a tap on a touch screen cannot leave a chip stuck glowing; keyboard
+   focus is covered separately for any chip that ever becomes focusable
+   (today they are plain, non-interactive tiles). */
+@media (hover: hover) {
+    .quick-facts div:hover {
+        transform: translateY(-4px);
+        box-shadow:
+            var(--shadow-float),
+            0 0 40px rgba(167, 139, 250, 0.32),
+            inset 0 0 0 1px rgba(167, 139, 250, 0.26),
+            var(--highlight);
+    }
+}
+.quick-facts div:focus-visible,
+.quick-facts div:focus-within {
+    transform: translateY(-4px);
+    box-shadow:
+        var(--shadow-float),
+        0 0 40px rgba(167, 139, 250, 0.32),
+        inset 0 0 0 1px rgba(167, 139, 250, 0.26),
+        var(--highlight);
+    outline: 2px solid var(--violet);
+    outline-offset: 2px;
+}
+
 /* Centre-screen glow (fix 23): the glow observer adds .glow-on to
    these four panels directly when each one reaches the middle band of
    the viewport — replacing the fix-22 rule keyed off .visible, which
    fired at first peek and lit the panels far too early. Same glow
    stack as their hover state, without the lift, and it stays on once
    lit. The hover rules above remain as the desktop pointer
-   enhancement. (.quick-facts tiles key off their container's .glow-on
-   instead — section 10.) */
+   enhancement. (The .quick-facts chips are NOT scroll-glowed: they glow
+   on hover/focus only.) */
 .app-card.glow-on,
 .callout.glow-on,
 .feature-list.glow-on,
@@ -1118,21 +1354,10 @@ main,
     gap: 14px;
     margin-top: 34px;
 }
-/* Quick-facts tiles glow via their container (fix 23): the glow
-   observer watches .quick-facts itself — the tiles are small and sit
-   in the hero — and the tiles take the panel glow stack once the
-   container gains .glow-on at centre-screen. At rest they keep the
-   shared panel shadow from section 9; the fix-22 permanent glow is
-   gone. */
+/* Quick-facts chips: padding only here. Their glow is hover/focus only
+   (see section 9); the scroll observer no longer watches them. */
 .quick-facts div {
     padding: 18px;
-}
-.quick-facts.glow-on div {
-    box-shadow:
-        var(--shadow-float),
-        0 0 40px rgba(167, 139, 250, 0.32),
-        inset 0 0 0 1px rgba(167, 139, 250, 0.26),
-        var(--highlight);
 }
 
 .quick-facts strong {
@@ -1279,9 +1504,22 @@ main,
 @media (prefers-reduced-motion: reduce) {
     * { scroll-behavior: auto !important; }
     .reveal { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
-    /* Reduced motion: the stars stay put at a steady, gentle brightness. */
-    .ember-field::before, .ember-field::after { opacity: 0.6; }
-    .ember-field > span { opacity: 0.7; transform: none; }
+    /* Reduced motion: no falling snow. The flakes stay where they are,
+       static and gentle (snow), or the stars stay put (stars). */
+    html:not(.backdrop-stars)::before,
+    html:not(.backdrop-stars) .ember-field::before,
+    html:not(.backdrop-stars) .ember-field::after,
+    html:not(.backdrop-stars) .ember-field > span { animation: none !important; transform: none; translate: none; will-change: auto; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(1) { top: 12%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(2) { top: 64%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(3) { top: 31%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(4) { top: 83%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(5) { top: 20%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(6) { top: 52%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(7) { top: 92%; }
+    html:not(.backdrop-stars) .ember-field > span:nth-child(8) { top: 40%; }
+    html.backdrop-stars .ember-field::before, html.backdrop-stars .ember-field::after { opacity: 0.6; }
+    html.backdrop-stars .ember-field > span { opacity: 0.7; transform: none; }
     /* Reduced motion: the glow still toggles on and off with the scroll
        position (main.js), but with no fade — the transitions are killed
        by the rule below. */
