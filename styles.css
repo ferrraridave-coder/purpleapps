@@ -2829,6 +2829,16 @@ html.icicles :is(.app-card, .callout, .feature-list, .pricing-card)::after {
     background:
         url("assets/winter/frost-h.webp") var(--frost-x, 0) 0 / 551px 29px repeat-x,
         url("assets/winter/frost-v.webp") 0 var(--frost-y, 0) / 29px 551px repeat-y;
+    /* The straight bands stop short of each corner and fade out, handing over
+       to the curved corner pieces below (.frost), whose own run-out along
+       the edge overlaps this fade so the frost never thins at the join.
+       Without this the bands cross at the corner and square it off. */
+    -webkit-mask:
+        linear-gradient(90deg, transparent 28px, #000 39px, #000 calc(100% - 39px), transparent calc(100% - 28px)) top / 100% 31px no-repeat,
+        linear-gradient(180deg, transparent 28px, #000 39px, #000 calc(100% - 39px), transparent calc(100% - 28px)) left / 31px 100% no-repeat;
+    mask:
+        linear-gradient(90deg, transparent 28px, #000 39px, #000 calc(100% - 39px), transparent calc(100% - 28px)) top / 100% 31px no-repeat,
+        linear-gradient(180deg, transparent 28px, #000 39px, #000 calc(100% - 39px), transparent calc(100% - 28px)) left / 31px 100% no-repeat;
 }
 html.icicles :is(.app-card, .callout, .feature-list, .pricing-card)::after { transform: rotate(180deg); }
 /* Icicles need somewhere to hang: open up the gap where one card sits
@@ -2848,8 +2858,34 @@ html.icicles .navbar-inner::after {
     z-index: -1;
     border-radius: inherit;
     pointer-events: none;
-    background:
-        url("assets/winter/frost-h.webp") -120px 0 / 304px 16px repeat-x,
-        url("assets/winter/frost-v.webp") 0 -200px / 16px 304px repeat-y;
+    background: url("assets/winter/frost-h.webp") -120px 0 / 304px 16px repeat-x;
+    -webkit-mask: linear-gradient(90deg, transparent 29px, #000 40px, #000 calc(100% - 40px), transparent calc(100% - 29px));
+    mask: linear-gradient(90deg, transparent 29px, #000 40px, #000 calc(100% - 40px), transparent calc(100% - 29px));
 }
 html.icicles .navbar-inner::after { transform: rotate(180deg); }
+/* Corner pieces: the same frost bent round the curve, so the rim of rime
+   follows each rounded corner. main.js adds <span class="frost"> with four
+   empty spans to every card and to the header bar; one image, mirrored into
+   each corner. The header's piece is finer and wraps its fully rounded ends. */
+.frost {
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    pointer-events: none;
+}
+.frost span {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: url("assets/winter/frost-corner.webp") 0 0 / 48px 48px no-repeat;
+}
+.frost span:nth-child(1) { top: 0; left: 0; }
+.frost span:nth-child(2) { top: 0; right: 0; transform: scaleX(-1); }
+.frost span:nth-child(3) { bottom: 0; left: 0; transform: scaleY(-1); }
+.frost span:nth-child(4) { bottom: 0; right: 0; transform: scale(-1); }
+.navbar-inner > .frost { inset: -1px; }
+.navbar-inner > .frost span {
+    width: 49px;
+    height: 29px;
+    background: url("assets/winter/frost-corner-nav.webp") 0 0 / 49px 29px no-repeat;
+}

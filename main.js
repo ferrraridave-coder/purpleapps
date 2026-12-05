@@ -301,6 +301,12 @@ const ICICLES = 'on';
         let n = 0;
         TARGETS.forEach(([sel, kind]) => document.querySelectorAll(sel).forEach(el => {
             all.push([el, kind, 9973 * ++n + (kind === 'nav' ? 7 : 131)]);
+            // Curved frost for the four corners (styled in styles.css).
+            const frost = document.createElement('span');
+            frost.className = 'frost';
+            frost.setAttribute('aria-hidden', 'true');
+            frost.innerHTML = '<span></span><span></span><span></span><span></span>';
+            el.appendChild(frost);
         }));
         hangAll(true);
         // Fonts and images can change the layout after first paint, and a
