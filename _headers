@@ -17,3 +17,6 @@
 
 /main.js
   Cache-Control: public, max-age=31536000, immutable
+
+/winter.css
+  Cache-Control: public, max-age=31536000, immutable
