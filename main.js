@@ -68,13 +68,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ----------------------------------------------------------------
+       Glow observer: a dedicated observer, separate from the reveal one.
+       The rootMargin shrinks the viewport to its middle ~20% band, so an
+       object glows only while it is near the centre of the screen. The
+       glow TOGGLES: it switches on when the object enters that band and
+       off again when it leaves (no unobserve), every time, for every
+       card, panel and screenshot. This runs under reduced motion too:
+       the stylesheet removes the fade there, so the glow simply switches
+       on and off with no animation.
+       ---------------------------------------------------------------- */
+    const GLOW_SELECTORS = [
+        '.phone-frame',
+        '.mac-frame',
+        '.app-card',
+        '.callout',
+        '.feature-list',
+        '.pricing-card',
+        '.quick-facts'
+    ];
+
+    const glowTargets = document.querySelectorAll(GLOW_SELECTORS.join(','));
+
+    if ('IntersectionObserver' in window) {
+        const glowIO = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                e.target.classList.toggle('glow-on', e.isIntersecting);
+            });
+        }, { threshold: 0, rootMargin: '-40% 0px -40% 0px' });
+
+        glowTargets.forEach(el => glowIO.observe(el));
+    }
+
+    /* ----------------------------------------------------------------
        Floating island nav - subtle lift once the page is scrolled.
        ---------------------------------------------------------------- */
     const navInner = document.querySelector('.navbar-inner');
     if (navInner) {
         const onScroll = () => {
             if (window.scrollY > 8) {
-                navInner.style.background = 'rgba(31, 21, 11, 0.88)';
+                navInner.style.background = 'rgba(13, 10, 23, 0.9)';
             } else {
                 navInner.style.background = '';
             }
