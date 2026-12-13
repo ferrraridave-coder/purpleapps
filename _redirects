@@ -17,6 +17,9 @@
 /peptide-calculator.html /peptide-calculator 301
 /true-velocity.html /true-velocity 301
 /voxium.html /voxium 301
+/voxium-carplay.html /voxium-carplay 301
+/voxium-apple-watch.html /voxium-apple-watch 301
+/voxium-read-along.html /voxium-read-along 301
 
 # Trailing slashes: Cloudflare answers /page/ with a 307 to /page; make it 301.
 # Exact paths only (no wildcards), and no destination matches a source, so no loops.
@@ -34,6 +37,9 @@
 /peptide-calculator/ /peptide-calculator 301
 /true-velocity/ /true-velocity 301
 /voxium/ /voxium 301
+/voxium-carplay/ /voxium-carplay 301
+/voxium-apple-watch/ /voxium-apple-watch 301
+/voxium-read-along/ /voxium-read-along 301
 
 # Old Peptide Levels Calculator URL (renamed 19 Oct 2026). All variants go
 # straight to the new page in one hop.
