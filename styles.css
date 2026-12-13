@@ -7,6 +7,34 @@
    ============================================================================ */
 
 /* --------------------------------------------------------------------------
+   0. Fonts (self-hosted)
+   Fraunces and Plus Jakarta Sans, upright, Latin subset only, as variable
+   woff2 files in assets/fonts/ (originally from Google Fonts, OFL licence).
+   font-display: swap shows text at once in the fallback font, then swaps.
+   Rename the file when you replace it: _headers caches /assets/fonts/ for a
+   year. Latin covers English, French, German, Spanish and so on. If copy ever
+   needs a character outside it (for example ā, Polish ł or Vietnamese), add
+   the matching latin-ext or vietnamese file and @font-face rule here.
+   -------------------------------------------------------------------------- */
+@font-face {
+    font-family: "Fraunces";
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+    src: url("assets/fonts/fraunces-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    font-style: normal;
+    font-weight: 300 800;
+    font-display: swap;
+    src: url("assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
    1. Tokens
    -------------------------------------------------------------------------- */
 :root {
